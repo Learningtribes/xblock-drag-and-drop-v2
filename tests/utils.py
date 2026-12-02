@@ -2,7 +2,7 @@ import json
 import random
 import re
 
-from mock import patch
+from unittest.mock import patch
 from webob import Request
 from workbench.runtime import WorkbenchRuntime
 from xblock.fields import ScopeIds
@@ -15,7 +15,7 @@ def make_request(data, method='POST'):
     """ Make a webob JSON Request """
     request = Request.blank('/')
     request.method = 'POST'
-    request.body = json.dumps(data).encode('utf-8') if data is not None else ""
+    request.body = json.dumps(data).encode('utf-8') if data is not None else b""
     request.method = method
     return request
 

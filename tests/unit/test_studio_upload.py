@@ -6,7 +6,7 @@ import sys
 import types
 import unittest
 
-import mock
+from unittest import mock
 from workbench.runtime import WorkbenchRuntime
 from xblock.fields import ScopeIds
 from xblock.runtime import DictKeyValueStore, KvsFieldData
@@ -37,21 +37,6 @@ class StudioUploadContractTests(TestCaseMixin, unittest.TestCase):
         self.block.course_id = COURSE_KEY
         self.reverse_calls = []
         self._stub_course_url_reverse()
-        self._provide_unicode_builtin()
-
-    @staticmethod
-    def _provide_unicode_builtin():
-        """xblock-utils load_unicode() calls the Python 2 unicode() builtin."""
-        if sys.version_info[0] < 3:
-            return
-        import builtins
-
-        def unicode_compat(value, encoding='utf-8'):
-            if isinstance(value, bytes):
-                return value.decode(encoding)
-            return value
-
-        builtins.unicode = unicode_compat
 
     @staticmethod
     def _make_block():

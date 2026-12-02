@@ -3,7 +3,7 @@
 # Imports ###########################################################
 
 from ddt import ddt, data
-from mock import Mock, patch
+from unittest.mock import Mock, patch
 import time
 import re
 
@@ -11,7 +11,7 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.keys import Keys
 
-from xblockutils.resources import ResourceLoader
+from xblock.utils.resources import ResourceLoader
 
 from drag_and_drop_v2.default_data import (
     TOP_ZONE_ID, MIDDLE_ZONE_ID, BOTTOM_ZONE_ID,
@@ -106,7 +106,7 @@ class AssessmentInteractionTest(
         self.interact_with_keyboard_help(use_keyboard=use_keyboard)
 
     def test_submit_button_shown(self):
-        first_item_definition = self._get_items_with_zone(self.items_map).values()[0]
+        first_item_definition = next(iter(self._get_items_with_zone(self.items_map).values()))
 
         submit_button = self._get_submit_button()
         self.assertTrue(submit_button.is_displayed())

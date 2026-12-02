@@ -2,11 +2,11 @@
 
 import ddt
 import json
-import mock
+from unittest import mock
 import random
 import unittest
 
-from xblockutils.resources import ResourceLoader
+from xblock.utils.resources import ResourceLoader
 
 from drag_and_drop_v2.utils import FeedbackMessages
 
