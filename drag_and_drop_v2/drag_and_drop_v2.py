@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """ Drag and Drop v2 XBlock """
-from __future__ import absolute_import, division, print_function
 
 import copy
 import json

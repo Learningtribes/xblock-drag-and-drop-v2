@@ -2,11 +2,11 @@
 
 import ddt
 import json
-import mock
+from unittest import mock
 import random
 import unittest
 
-from xblockutils.resources import ResourceLoader
+from xblock.utils.resources import ResourceLoader
 
 from drag_and_drop_v2.utils import FeedbackMessages
 
@@ -148,7 +148,7 @@ class StandardModeFixture(BaseDragAndDropAjaxFixture):
             "feedback": expected_feedback
         })
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_grading(self, weight):
         self.block.weight = weight
 
@@ -302,7 +302,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
         return {"val": item_id, "zone": zone_id}
 
     def _submit_solution(self, solution):
-        for item_id, zone_id in solution.iteritems():
+        for item_id, zone_id in solution.items():
             data = self._make_submission(item_id, zone_id)
             self.call_handler(self.DROP_ITEM_HANDLER, data)
 
@@ -331,7 +331,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
 
     def test_multiple_drop_item(self):
         item_zone_map = {0: self.ZONE_1, 1: self.ZONE_2}
-        for item_id, zone_id in item_zone_map.iteritems():
+        for item_id, zone_id in item_zone_map.items():
             data = self._make_submission(item_id, zone_id)
             res = self.call_handler(self.DROP_ITEM_HANDLER, data)
 
@@ -386,7 +386,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
         else:
             self.assertEqual(res.status_code, 200)
 
-    @ddt.data(*[random.randint(0, 100) for _ in xrange(10)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(0, 100) for _ in range(10)])  # pylint: disable=star-args
     def test_do_attempt_raises_number_of_attempts(self, attempts):
         self.block.attempts = attempts
         self.block.max_attempts = attempts + 1
@@ -395,7 +395,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
         self.assertEqual(self.block.attempts, attempts + 1)
         self.assertEqual(res['attempts'], self.block.attempts)
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_do_attempt_correct_mark_complete_and_publish_grade(self, weight):
         self.block.weight = weight
 
@@ -418,7 +418,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
             ]
             self.assertEqual(patched_publish.mock_calls, expected_calls)
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_do_attempt_incorrect_publish_grade(self, weight):
         self.block.weight = weight
 
@@ -441,7 +441,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
             ]
             self.assertEqual(patched_publish.mock_calls, expected_calls)
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_do_attempt_post_correct_no_publish_grade(self, weight):
         self.block.weight = weight
 
@@ -466,7 +466,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
         res = self.call_handler(self.USER_STATE_HANDLER, data={})
         self.assertTrue(res['finished'])
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_do_attempt_incorrect_final_attempt_publish_grade(self, weight):
         self.block.weight = weight
 
@@ -497,7 +497,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
             ]
             self.assertEqual(patched_publish.mock_calls, expected_calls)
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_do_attempt_incorrect_final_attempt_after_correct(self, weight):
         self.block.weight = weight
 
@@ -602,7 +602,7 @@ class AssessmentModeFixture(BaseDragAndDropAjaxFixture):
 
         decoys = self._get_all_decoys()
         solution = {}
-        for item_id, item_state in res['items'].iteritems():
+        for item_id, item_state in res['items'].items():
             self.assertIn('correct', item_state)
             self.assertIn('zone', item_state)
             self.assertNotIn(int(item_id), decoys)

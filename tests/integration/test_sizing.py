@@ -1,11 +1,10 @@
-from __future__ import division
 import base64
 from collections import namedtuple
 import os.path
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 
-from xblockutils.resources import ResourceLoader
+from xblock.utils.resources import ResourceLoader
 
 from .test_base import BaseIntegrationTest
 from tests.integration.test_base import InteractionTestBase
@@ -17,7 +16,7 @@ def _svg_to_data_uri(path):
     """ Convert an SVG image (by path) to a data URI """
     data_path = os.path.dirname(__file__) + "/data/"
     with open(data_path + path, "rb") as svg_fh:
-        encoded = base64.b64encode(svg_fh.read())
+        encoded = base64.b64encode(svg_fh.read()).decode('ascii')
     return "data:image/svg+xml;base64,{}".format(encoded)
 
 

@@ -12,7 +12,7 @@ from collections import namedtuple
 
 from bok_choy.promise import EmptyPromise
 from workbench import scenarios
-from xblockutils.resources import ResourceLoader
+from xblock.utils.resources import ResourceLoader
 
 from xblockutils.base_test import SeleniumBaseTest
 

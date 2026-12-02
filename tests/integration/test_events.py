@@ -1,5 +1,5 @@
 from ddt import data, ddt, unpack
-from mock import Mock, patch
+from unittest.mock import Mock, patch
 from selenium.webdriver.common.keys import Keys
 
 from workbench.runtime import WorkbenchRuntime

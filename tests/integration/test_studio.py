@@ -159,7 +159,7 @@ class TestStudio(StudioEditableBaseTest):
                     'zone-x': (zone_width * col) + (padding * (col + 1)),
                     'zone-y': (zone_height * row) + (padding * (row + 1)),
                 }
-                for name, expected_value in expected_values.iteritems():
+                for name, expected_value in expected_values.items():
                     field = zone.find_element_by_css_selector('.' + name)
                     self.assertEqual(field.get_attribute('value'), str(expected_value))
 

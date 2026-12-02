@@ -3,7 +3,7 @@
 # Imports ###########################################################
 
 from ddt import ddt, data
-from mock import Mock, patch
+from unittest.mock import Mock, patch
 import time
 import re
 
@@ -11,7 +11,7 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.keys import Keys
 
-from xblockutils.resources import ResourceLoader
+from xblock.utils.resources import ResourceLoader
 
 from drag_and_drop_v2.default_data import (
     TOP_ZONE_ID, MIDDLE_ZONE_ID, BOTTOM_ZONE_ID,
@@ -106,7 +106,7 @@ class AssessmentInteractionTest(
         self.interact_with_keyboard_help(use_keyboard=use_keyboard)
 
     def test_submit_button_shown(self):
-        first_item_definition = self._get_items_with_zone(self.items_map).values()[0]
+        first_item_definition = next(iter(self._get_items_with_zone(self.items_map).values()))
 
         submit_button = self._get_submit_button()
         self.assertTrue(submit_button.is_displayed())
@@ -128,10 +128,10 @@ class AssessmentInteractionTest(
         correct_items = {0: TOP_ZONE_ID}
         misplaced_items = {1: BOTTOM_ZONE_ID, 2: MIDDLE_ZONE_ID}
 
-        for item_id, zone_id in correct_items.iteritems():
+        for item_id, zone_id in correct_items.items():
             self.place_item(item_id, zone_id)
 
-        for item_id, zone_id in misplaced_items.iteritems():
+        for item_id, zone_id in misplaced_items.items():
             self.place_item(item_id, zone_id)
 
         self.click_submit()
@@ -150,7 +150,7 @@ class AssessmentInteractionTest(
         self.place_item(0, TOP_ZONE_ID, action_key=Keys.RETURN)
 
         # Reach final attempt
-        for _ in xrange(self.MAX_ATTEMPTS-1):
+        for _ in range(self.MAX_ATTEMPTS-1):
             self.click_submit()
 
         # Place incorrect item on final attempt
@@ -181,7 +181,7 @@ class AssessmentInteractionTest(
 
         attempts_info = self._get_attempts_info()
 
-        for index in xrange(self.MAX_ATTEMPTS):
+        for index in range(self.MAX_ATTEMPTS):
             expected_text = "You have used {num} of {max} attempts.".format(num=index, max=self.MAX_ATTEMPTS)
             self.assertEqual(attempts_info.text, expected_text)  # precondition check
             self.assertEqual(submit_button.get_attribute('disabled'), None)
@@ -223,7 +223,7 @@ class AssessmentInteractionTest(
         self.assertTrue(show_answer_button.is_displayed())
 
         self.place_item(0, TOP_ZONE_ID, Keys.RETURN)
-        for _ in xrange(self.MAX_ATTEMPTS-1):
+        for _ in range(self.MAX_ATTEMPTS-1):
             self.assertEqual(show_answer_button.get_attribute('disabled'), 'true')
             self.click_submit()
 
@@ -292,7 +292,7 @@ class AssessmentInteractionTest(
         check_feedback(feedback_lines, ["No, this item does not belong here. Try again."])
 
         # reach final attempt
-        for _ in xrange(self.MAX_ATTEMPTS-3):
+        for _ in range(self.MAX_ATTEMPTS-3):
             self.click_submit()
 
         self.place_item(1, MIDDLE_ZONE_ID, Keys.RETURN)
