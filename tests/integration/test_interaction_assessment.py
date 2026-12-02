@@ -128,10 +128,10 @@ class AssessmentInteractionTest(
         correct_items = {0: TOP_ZONE_ID}
         misplaced_items = {1: BOTTOM_ZONE_ID, 2: MIDDLE_ZONE_ID}
 
-        for item_id, zone_id in correct_items.iteritems():
+        for item_id, zone_id in correct_items.items():
             self.place_item(item_id, zone_id)
 
-        for item_id, zone_id in misplaced_items.iteritems():
+        for item_id, zone_id in misplaced_items.items():
             self.place_item(item_id, zone_id)
 
         self.click_submit()
@@ -150,7 +150,7 @@ class AssessmentInteractionTest(
         self.place_item(0, TOP_ZONE_ID, action_key=Keys.RETURN)
 
         # Reach final attempt
-        for _ in xrange(self.MAX_ATTEMPTS-1):
+        for _ in range(self.MAX_ATTEMPTS-1):
             self.click_submit()
 
         # Place incorrect item on final attempt
@@ -181,7 +181,7 @@ class AssessmentInteractionTest(
 
         attempts_info = self._get_attempts_info()
 
-        for index in xrange(self.MAX_ATTEMPTS):
+        for index in range(self.MAX_ATTEMPTS):
             expected_text = "You have used {num} of {max} attempts.".format(num=index, max=self.MAX_ATTEMPTS)
             self.assertEqual(attempts_info.text, expected_text)  # precondition check
             self.assertEqual(submit_button.get_attribute('disabled'), None)
@@ -223,7 +223,7 @@ class AssessmentInteractionTest(
         self.assertTrue(show_answer_button.is_displayed())
 
         self.place_item(0, TOP_ZONE_ID, Keys.RETURN)
-        for _ in xrange(self.MAX_ATTEMPTS-1):
+        for _ in range(self.MAX_ATTEMPTS-1):
             self.assertEqual(show_answer_button.get_attribute('disabled'), 'true')
             self.click_submit()
 
@@ -292,7 +292,7 @@ class AssessmentInteractionTest(
         check_feedback(feedback_lines, ["No, this item does not belong here. Try again."])
 
         # reach final attempt
-        for _ in xrange(self.MAX_ATTEMPTS-3):
+        for _ in range(self.MAX_ATTEMPTS-3):
             self.click_submit()
 
         self.place_item(1, MIDDLE_ZONE_ID, Keys.RETURN)

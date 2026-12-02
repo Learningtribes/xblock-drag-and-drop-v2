@@ -89,7 +89,7 @@ class BasicTests(TestCaseMixin, unittest.TestCase):
             )
         ])
 
-    @ddt.data(*[random.randint(1, 50) for _ in xrange(5)])  # pylint: disable=star-args
+    @ddt.data(*[random.randint(1, 50) for _ in range(5)])  # pylint: disable=star-args
     def test_grading_interface(self, weight):
         """
         Test that the methods required by the LMS grading interface work as expected.

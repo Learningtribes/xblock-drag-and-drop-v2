@@ -1,4 +1,3 @@
-from __future__ import division
 import base64
 from collections import namedtuple
 import os.path
