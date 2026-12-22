@@ -1,4 +1,4 @@
-from xblockutils.studio_editable_test import StudioEditableBaseTest
+from tests.integration.studio_editable_selenium import StudioEditableBaseTest
 
 
 class TestStudio(StudioEditableBaseTest):

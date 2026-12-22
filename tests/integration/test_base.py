@@ -14,7 +14,7 @@ from bok_choy.promise import EmptyPromise
 from workbench import scenarios
 from xblock.utils.resources import ResourceLoader
 
-from xblockutils.base_test import SeleniumBaseTest
+from tests.integration.workbench_selenium import SeleniumBaseTest
 
 from drag_and_drop_v2.utils import Constants
 
